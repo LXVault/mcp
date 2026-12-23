@@ -31,3 +31,9 @@ release is proposed as `2.0.2` and is not approved yet.
 
 Every reference now says `server-axum`, or just "the backend" where the framework did not
 matter.
+
+## Added later: post-quantum note
+
+`wiki/environments/setup.md` names the Node.js versions (22.20 and 24.5) that offer a
+post-quantum key exchange by default, according to Cloudflare's support list. The minimum in
+`package.json` stays 18, so no user is locked out.
