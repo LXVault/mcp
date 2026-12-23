@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // MCP server for the MCP RAG knowledge base.
 //
-// It exposes a small set of tools backed by the Express API. Authentication is
+// It exposes a small set of tools built on the backend API. Authentication is
 // a per-project token (MCP_API_TOKEN); the backend records every tool call in
 // its audit log, so actions taken through this server are always traceable to
 // the user who generated the token.

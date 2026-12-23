@@ -7,4 +7,5 @@ updated: 2026-12-23
 
 # Open Work
 
-Nothing is in flight.
+* **Backend references**, [[2026-12-23-server-axum-references]]. The pull request is open and
+  waits for the owner to rename the backend repository to `server-axum`.

@@ -134,7 +134,7 @@ for (const phrase of [
 }
 
 console.log('\nThe write tools name the scope that is actually enforced');
-// canWrite in server-expressjs: the owner, or an editor or admin member.
+// canWrite in server-axum: the owner, or an editor or admin member.
 for (const name of ['add_knowledge', 'upload_file', 'change_project_title', 'change_project_description']) {
   const description = byName.get(name)?.description ?? '';
   const d = description.toLowerCase();

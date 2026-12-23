@@ -59,7 +59,7 @@ API URL and the token, are wired up. A working manifest looks like this:
     "api_base_url": {
       "type": "string",
       "title": "API Base URL",
-      "description": "Base URL of the Express backend, e.g. https://<host>-4000.app.github.dev/api",
+      "description": "Base URL of the backend, e.g. https://<host>-4000.app.github.dev/api",
       "default": "http://localhost:4000/api",
       "required": true
     },

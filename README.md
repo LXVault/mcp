@@ -3,8 +3,8 @@
 A [Model Context Protocol](https://modelcontextprotocol.io) server that exposes the MCP RAG
 knowledge base to MCP compatible clients such as Claude Desktop and IDE assistants.
 
-It is a thin adapter over the Express backend in
-[`LXVault/server-expressjs`](https://github.com/LXVault/server-expressjs). It authenticates
+It is a thin adapter over the backend in
+[`LXVault/server-axum`](https://github.com/LXVault/server-axum). It authenticates
 with a **per project access token** generated in the
 [web app](https://github.com/LXVault/client-reactjs), and the backend records every call in
 its audit log, so any action taken through this server is traceable to the user who

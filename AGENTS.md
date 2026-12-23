@@ -8,7 +8,7 @@ description: Entry point for the mcp-rag-mcp-server. Resolves the shared instruc
 This repository is `mcp-rag-mcp-server`, a Model Context Protocol server that exposes the
 MCP RAG knowledge base to MCP compatible clients such as Claude Desktop and IDE
 assistants. It speaks JSON-RPC over stdio and holds no state and no logic of its own:
-every tool is a thin call to the Express backend in `LXVault/server-expressjs`, carrying a
+every tool is a thin call to the backend in `LXVault/server-axum`, carrying a
 per project access token so the backend can attribute each action to the user who issued
 that token.
 

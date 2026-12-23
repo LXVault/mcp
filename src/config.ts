@@ -11,7 +11,7 @@ export interface Config {
 }
 
 export const config: Config = {
-  // Base URL of the Express backend API, without a trailing slash.
+  // Base URL of the backend API, without a trailing slash.
   apiBaseUrl: rawBase.replace(/\/+$/, ''),
   // Per-project token generated from the web app's "Access Tokens" page.
   apiToken: process.env.MCP_API_TOKEN || '',
