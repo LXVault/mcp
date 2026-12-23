@@ -26,7 +26,7 @@ changes. Part of a coordinated change with `server-expressjs` and `client-reactj
 | # | Title | Scope | Branch | PR |
 |---|---|---|---|---|
 | 1 | One shared tool handler | `src/tools.ts` | `refactor/tool-handler` | #17 |
-| 2 | Release 2.0.1 | Version, changelog, closing entry | `release/2.0.1` | |
+| 2 | Release 2.0.1 | Version, changelog, closing entry | `release/2.0.1` | #18 |
 
 The owner approved merging and version `2.0.1` on 2026-12-23.
 
