@@ -45,6 +45,16 @@ function errorResult(err: unknown): CallToolResult {
   };
 }
 
+// Render a backend call as a tool result. A tool never throws: a failure is a
+// result the model can read.
+async function resultOf(call: Promise<unknown>): Promise<CallToolResult> {
+  try {
+    return textResult(await call);
+  } catch (err) {
+    return errorResult(err);
+  }
+}
+
 /** The tools, in the order they are registered. Also printed on connect. */
 export const TOOL_NAMES = [
   'whoami',
@@ -72,14 +82,7 @@ export function registerTools(server: ToolRegistrar): readonly ToolName[] {
         'Identify the user and project that the current API token is bound to. ' +
         'Use this to confirm whose context actions will be attributed to.',
     },
-    async () => {
-      try {
-        const data = await apiClient.me();
-        return textResult(data);
-      } catch (err) {
-        return errorResult(err);
-      }
-    }
+    () => resultOf(apiClient.me())
   );
 
   // get_project — details about the project, including how much of its knowledge
@@ -97,14 +100,7 @@ export function registerTools(server: ToolRegistrar): readonly ToolName[] {
         'with the new one yet; nothing was lost, and the project owner or an admin ' +
         'can generate the missing embeddings in the web app.',
     },
-    async () => {
-      try {
-        const data = await apiClient.getProject();
-        return textResult(data);
-      } catch (err) {
-        return errorResult(err);
-      }
-    }
+    () => resultOf(apiClient.getProject())
   );
 
   // search_knowledge — semantic search over the project's knowledge base.
@@ -131,14 +127,7 @@ export function registerTools(server: ToolRegistrar): readonly ToolName[] {
           .describe('Maximum number of chunks to return (default 5).'),
       },
     },
-    async ({ query, limit }) => {
-      try {
-        const data = await apiClient.search(query, limit);
-        return textResult(data);
-      } catch (err) {
-        return errorResult(err);
-      }
-    }
+    ({ query, limit }) => resultOf(apiClient.search(query, limit))
   );
 
   // add_knowledge — append a new chunk to the project's knowledge base.
@@ -156,14 +145,7 @@ export function registerTools(server: ToolRegistrar): readonly ToolName[] {
         content: z.string().min(1).describe('The text to store as a knowledge chunk.'),
       },
     },
-    async ({ content }) => {
-      try {
-        const data = await apiClient.addKnowledge(content);
-        return textResult(data);
-      } catch (err) {
-        return errorResult(err);
-      }
-    }
+    ({ content }) => resultOf(apiClient.addKnowledge(content))
   );
 
   // upload_file — ingest a knowledge file into the project (owner/editor/admin).
@@ -191,14 +173,7 @@ export function registerTools(server: ToolRegistrar): readonly ToolName[] {
           .describe('Base64-encoded bytes, required for .pdf files.'),
       },
     },
-    async ({ filename, content, content_base64: contentBase64 }) => {
-      try {
-        const data = await apiClient.uploadFile({ filename, content, contentBase64 });
-        return textResult(data);
-      } catch (err) {
-        return errorResult(err);
-      }
-    }
+    ({ filename, content, content_base64: contentBase64 }) => resultOf(apiClient.uploadFile({ filename, content, contentBase64 }))
   );
 
   // change_project_title — rename the token's project (owner/editor/admin).
@@ -212,14 +187,7 @@ export function registerTools(server: ToolRegistrar): readonly ToolName[] {
         title: z.string().min(1).describe('The new project title.'),
       },
     },
-    async ({ title }) => {
-      try {
-        const data = await apiClient.changeProjectTitle(title);
-        return textResult(data);
-      } catch (err) {
-        return errorResult(err);
-      }
-    }
+    ({ title }) => resultOf(apiClient.changeProjectTitle(title))
   );
 
   // change_project_description — edit the token's project description.
@@ -233,14 +201,7 @@ export function registerTools(server: ToolRegistrar): readonly ToolName[] {
         description: z.string().describe('The new project description (may be empty).'),
       },
     },
-    async ({ description }) => {
-      try {
-        const data = await apiClient.changeProjectDescription(description);
-        return textResult(data);
-      } catch (err) {
-        return errorResult(err);
-      }
-    }
+    ({ description }) => resultOf(apiClient.changeProjectDescription(description))
   );
 
   // add_member — add a member to the token's project (owner/admin).
@@ -266,14 +227,7 @@ export function registerTools(server: ToolRegistrar): readonly ToolName[] {
           .describe('Role to grant (default editor). `admin` is granted in the web app, not here.'),
       },
     },
-    async ({ identifier, role }) => {
-      try {
-        const data = await apiClient.addMember(identifier, role);
-        return textResult(data);
-      } catch (err) {
-        return errorResult(err);
-      }
-    }
+    ({ identifier, role }) => resultOf(apiClient.addMember(identifier, role))
   );
 
   return TOOL_NAMES;
