@@ -1,19 +1,23 @@
 ---
-name: memory-state-repository-state
-description: Current known state of the mcp-rag-mcp-server after the instruction system setup. Overwritten in place, always current.
+name: Project Status
+description: What is true of this repository right now - capabilities, stack, health and the last change.
+tags: [agents/state]
+updated: 2026-12-23
 ---
 
-# Repository State
+# Project Status
+
+The current state only. What is unfinished is in [[open-work]], what is broken in [[known-issues]].
 
 ## What exists
 
-A working Model Context Protocol server, version `2.0.0`, TypeScript (strict) compiled by
+A working Model Context Protocol server, version `2.0.1`, TypeScript (strict) compiled by
 `tsc` to ES modules in `dist/`, four source files. `npm run build` compiles, `npm test` runs
 the tool surface check through `tsx`. The version lives in `package.json` and is read from
 there; `src/index.ts`
 no longer carries a second copy that can fall behind it.
 
-Nine tools, all thin calls to the Express backend:
+Eight tools, all thin calls to the Express backend:
 
 * `whoami` and `get_project`, which need no OpenRouter key.
 * `search_knowledge`, `add_knowledge` and `upload_file`, which embed text and therefore
@@ -58,6 +62,6 @@ search over an uncovered knowledge base returning no rows with seven pending, th
 search returning ranked rows after a backfill, and stdout carrying nothing but protocol
 messages.
 
-## Next obvious step
+## Last change
 
-Nothing outstanding.
+[[2026-12-23-code-optimization]]
