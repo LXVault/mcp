@@ -34,3 +34,14 @@ A release is proposed to the owner, not planned here, because a version needs th
 * `src/index.ts`, `src/apiClient.ts` and `src/config.ts` each hold one concern.
 * The registrations stay in one file: the descriptions are read together, and the surface
   check reads them through one function.
+
+## Landed
+
+### Task 1: `refactor/tool-handler`
+
+`resultOf` in `src/tools.ts` holds the one `try`/`catch`, and each handler is a single call
+through it.
+
+Verified on 2026-12-23: typecheck and build pass, `npm test` reports 65 passed, and every tool
+called before and after against a stub backend gives identical output when the backend answers,
+refuses with 403, returns something that is not JSON, or cannot be reached.

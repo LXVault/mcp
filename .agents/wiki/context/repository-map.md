@@ -23,7 +23,7 @@ Four source files, and that is the whole server.
 | Path | Holds |
 |---|---|
 | `src/index.ts` | The executable and the `bin` target. Builds the `McpServer`, calls `registerTools`, connects the stdio transport, and refuses to start unconfigured. Wiring, and nothing else. |
-| `src/tools.ts` | The tool surface: every registration, its description, its schema, and the `textResult` / `errorResult` renderers. Exported as `registerTools(server)`, so a check can drive it with a spy and read back what would be registered. |
+| `src/tools.ts` | The tool surface: every registration, its description, its schema, and the `textResult` / `errorResult` renderers, which every handler reaches through `resultOf`. Exported as `registerTools(server)`, so a check can drive it with a spy and read back what would be registered. |
 | `src/apiClient.ts` | One method per backend endpoint, the bearer token, and error normalization. The only module that calls `fetch`. |
 | `src/config.ts` | `MCP_API_BASE_URL` and `MCP_API_TOKEN`, plus `assertConfigured`. |
 
