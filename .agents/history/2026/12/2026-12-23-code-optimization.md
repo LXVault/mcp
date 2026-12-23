@@ -25,9 +25,10 @@ changes. Part of a coordinated change with `server-expressjs` and `client-reactj
 
 | # | Title | Scope | Branch | PR |
 |---|---|---|---|---|
-| 1 | One shared tool handler | `src/tools.ts` | `refactor/tool-handler` | |
+| 1 | One shared tool handler | `src/tools.ts` | `refactor/tool-handler` | #17 |
+| 2 | Release 2.0.1 | Version, changelog, closing entry | `release/2.0.1` | |
 
-A release is proposed to the owner, not planned here, because a version needs their approval.
+The owner approved merging and version `2.0.1` on 2026-12-23.
 
 ## Not changing
 
@@ -45,3 +46,7 @@ through it.
 Verified on 2026-12-23: typecheck and build pass, `npm test` reports 65 passed, and every tool
 called before and after against a stub backend gives identical output when the backend answers,
 refuses with 403, returns something that is not JSON, or cannot be reached.
+
+### Task 2: `release/2.0.1`
+
+Patch release: no interface changed. The changelog is `wiki/logs/2/0/1/CHANGELOG.md`.
