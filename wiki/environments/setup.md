@@ -2,7 +2,8 @@
 
 ## Requirements
 
-* Node.js 18 or newer.
+* Node.js 18 or newer. Use 22.20, 24.5 or newer for a post-quantum key exchange with the
+  LXVault server; older versions connect with a classic one.
 * A running MCP RAG backend, and a per project token generated from the web app's Access
   Tokens page.
 

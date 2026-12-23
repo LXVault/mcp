@@ -5,8 +5,8 @@ that exposes the MCP RAG knowledge base to MCP compatible clients: Claude Deskto
 assistants, and anything else that speaks the protocol.
 
 It is a thin adapter. It holds no state, no cache and no logic of its own. Every tool is one
-call to the Express backend in
-[`LXVault/server-expressjs`](https://github.com/LXVault/server-expressjs), which owns the
+call to the backend in
+[`LXVault/server-axum`](https://github.com/LXVault/server-axum), which owns the
 data, the permissions and the audit log.
 
 ## Why the token matters

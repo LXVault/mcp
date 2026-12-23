@@ -4,7 +4,7 @@ Two variables, read once at import time in `src/config.ts`.
 
 | Variable | Default | Purpose |
 |---|---|---|
-| `MCP_API_BASE_URL` | `http://localhost:4000/api` | Base URL of the Express backend, **including the `/api` path**. A trailing slash is stripped. |
+| `MCP_API_BASE_URL` | `http://localhost:4000/api` | Base URL of the backend, **including the `/api` path**. A trailing slash is stripped. |
 | `MCP_API_TOKEN` | none, required | The per project token from the web app's Access Tokens page. |
 
 See `.env.example`.

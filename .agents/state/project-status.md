@@ -17,7 +17,7 @@ the tool surface check through `tsx`. The version lives in `package.json` and is
 there; `src/index.ts`
 no longer carries a second copy that can fall behind it.
 
-Eight tools, all thin calls to the Express backend:
+Eight tools, all thin calls to the backend:
 
 * `whoami` and `get_project`, which need no OpenRouter key.
 * `search_knowledge`, `add_knowledge` and `upload_file`, which embed text and therefore
@@ -64,4 +64,4 @@ messages.
 
 ## Last change
 
-[[2026-12-23-code-optimization]]
+[[2026-12-23-server-axum-references]]

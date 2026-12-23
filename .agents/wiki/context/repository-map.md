@@ -12,8 +12,8 @@ Read this before editing anything in `mcp-rag-mcp-server`. Underlying facts live
 
 A Model Context Protocol server in TypeScript (strict), compiled by `tsc` to ES modules in
 `dist/`, Node 18 or newer. It exposes
-eight tools over stdio, each a thin call to the Express backend in
-`LXVault/server-expressjs`. What it exposes and why the token matters:
+eight tools over stdio, each a thin call to the backend in
+`LXVault/server-axum`. What it exposes and why the token matters:
 [`../../../wiki/information/overview.md`](../../../wiki/information/overview.md).
 
 ## Layout
